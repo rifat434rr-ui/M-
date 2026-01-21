@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Message Chat</title>
+</head>
+<body>
+
+<h2>Simple Chat</h2>
+
+<input type="text" id="name" placeholder="Your Name"><br><br>
+
+<input type="text" id="message" placeholder="Type a message">
+<button onclick="sendMessage()">Send</button>
+
+<hr>
+
+<div id="chatBox"></div>
+
+<script>
+function sendMessage(){
+    var name = document.getElementById("name").value;
+    var message = document.getElementById("message").value;
+
+    if(name === "" || message === ""){
+        alert("Name and message required");
+        return;
+    }
+
+    var chatBox = document.getElementById("chatBox");
+    chatBox.innerHTML += "<p><b>" + name + ":</b> " + message + "</p>";
+
+    document.getElementById("message").value = "";
+}
+</script>
+
+</body>
+</html>
